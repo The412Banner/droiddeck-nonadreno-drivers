@@ -21,14 +21,14 @@
   {
     "id": "RADV-Xclipse-upstream",
     "tag": "radv-xclipse-upstream",
-    "title": "RADV-Xclipse (upstream v1.8.0)",
+    "title": "RADV-Xclipse (upstream v1.9.0)",
     "gpus": "Samsung Xclipse 920 / 530 / 940. Chips: Exynos 2200, Exynos 1480, Exynos 2400 / 2400e (940 is experimental). Phones: Galaxy S22 / S22+ / S22 Ultra (Exynos models), Galaxy A55, Galaxy S24 / S24+ (Exynos models), Galaxy S24 FE. Not the Snapdragon versions of these phones, and not Exynos 1580 (Xclipse 540).",
     "author": "JimVulkan",
     "source": "https://github.com/JimVulkan/radv-xclipse",
     "android": {
       "repo": "JimVulkan/radv-xclipse",
       "asset": "radv-xclipse-27\\..*\\.zip$",
-      "tag": "v1.8.0"
+      "tag": "v1.9.0"
     },
     "build": {
       "driver": "radv",
