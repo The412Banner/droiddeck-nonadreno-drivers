@@ -21,21 +21,21 @@
   {
     "id": "RADV-Xclipse-upstream",
     "tag": "radv-xclipse-upstream",
-    "title": "RADV-Xclipse (upstream v1.8.0)",
+    "title": "RADV-Xclipse (upstream v1.9.0)",
     "gpus": "Samsung Xclipse 920 / 530 / 940. Chips: Exynos 2200, Exynos 1480, Exynos 2400 / 2400e (940 is experimental). Phones: Galaxy S22 / S22+ / S22 Ultra (Exynos models), Galaxy A55, Galaxy S24 / S24+ (Exynos models), Galaxy S24 FE. Not the Snapdragon versions of these phones, and not Exynos 1580 (Xclipse 540).",
     "author": "JimVulkan",
     "source": "https://github.com/JimVulkan/radv-xclipse",
     "android": {
       "repo": "JimVulkan/radv-xclipse",
       "asset": "radv-xclipse-27\\..*\\.zip$",
-      "tag": "v1.8.0"
+      "tag": "v1.9.0"
     },
     "build": {
       "driver": "radv",
       "src_repo": "JimVulkan/radv-xclipse",
-      "src_ref": "v1.8.0"
+      "src_ref": "v1.9.0"
     },
-    "note": "Manual option, not the default (the default is RADV-Xclipse, built from v1.6.0-RC, which testers measured faster). This is JimVulkan's v1.8.0 on Mesa 27.0.0-devel, both halves: everything in v1.6.0 (tessellation and transform feedback fixes, BC terrain-texture fix, less memory for BC7 and signed BC4/BC5), BC6H at half the memory (v1.7.0), and in v1.8.0 BC6H/BC7 loading about twice as fast, the BC6H signed/unsigned fix (wrong lighting in DXVK games) and unsigned BC4 at a third of the memory. Less texture memory matters on 8 GB phones, where heavy games were killed by Android for memory. Ray tracing is untested upstream. In the Linux half the author's Android properties do not exist; use RADV_XCLIPSE_BC7SRGB_RGBA8=1 (exact sRGB BC7) and RADV_XCLIPSE_BCSNORM_EXACT=1 (exact signed BC4/BC5) instead."
+    "note": "Manual option, not the default (the default is RADV-Xclipse, built from v1.6.0-RC, which testers measured faster). This is JimVulkan's v1.9.0 on Mesa 27.0.0-devel, both halves: everything in v1.6.0 (tessellation and transform feedback fixes, BC terrain-texture fix, less memory for BC7 and signed BC4/BC5), BC6H at half the memory (v1.7.0), BC6H/BC7 loading about twice as fast, the BC6H signed/unsigned fix (wrong lighting in DXVK games) and unsigned BC4 at a third of the memory (v1.8.0). New since v1.8.0, in the author's words: in v1.9.0-RC1 fixes for Xclipse 960's glitched textures, aimed fixes for the Xclipse 530's multi-second hangs, NGG culling off by default, VK_EXT_mesh_shader restored, VK_NV_raw_access_chains added (should help VKD3D games in emulators) and a YUV AHardwareBuffer import fix; in v1.9.0 mesh and task shaders fixed on every Xclipse, faster mipmapped and anisotropic texturing plus the vendor's binner, and hardening fixes from Matheus Alves. Less texture memory matters on 8 GB phones, where heavy games were killed by Android for memory. Upstream says ray tracing is broken on the Xclipse 950 and 960 (games still see it as available; on the 960 it can crash the phone, so turn it off in games there), slow on the 920 and untested on the 940. In the Linux half the author's Android properties do not exist; use RADV_XCLIPSE_BC7SRGB_RGBA8=1 (exact sRGB BC7) and RADV_XCLIPSE_BCSNORM_EXACT=1 (exact signed BC4/BC5) instead."
   },
   {
     "id": "PanVK-Mali-kbase",
