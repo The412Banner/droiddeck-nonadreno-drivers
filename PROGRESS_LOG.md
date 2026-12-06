@@ -2,6 +2,14 @@
 
 Newest first. Devices only; testers are not named here.
 
+## 2026-12-06 — RADV-Xclipse v1.9.0 test build for PR #18 (branch test/pr18-radv-xclipse-1.9.0, CI only, not device-tested)
+- **Why:** PR #18 (LunaDL / EnzoDLofi) moves RADV-Xclipse to JimVulkan v1.9.0 for the Xclipse 960 depth-tile fix; a tester with a 960 needs a driver before the PR is merged.
+- **Checked:** JimVulkan tag v1.9.0 = `cc87fdf` (tip of their main); the 960 fix is in it (`src/amd/common/ac_descriptors.c`: `ITERATE_FLUSH` off only on `AC_XCLIPSE_960`). The PR changes only version pins, drivers.json and README; it swaps the slots (default becomes v1.9.0, `radv-xclipse-upstream` becomes the v1.6.0-RC fallback).
+- **Problem found:** `_driver.yml` replaces the driver's live release from any branch, so running RADV-Xclipse from a test branch would have overwritten the default `radv-xclipse` release (v1.6.0-RC) that testers use.
+- **Built:** branch `test/pr18-radv-xclipse-1.9.0` = PR head 116c14a7 + `c0c401aa` (release step only on main). RADV-Xclipse run 47687749241 green, release step skipped. Android half sha256 204e0201… = JimVulkan's v1.9.0 asset unchanged; Linux half from `cc87fdf`, glibc 2.38, Mesa 27.0.0-devel (git-cc87fdf712).
+- **Published (user OK):** prerelease `radv-xclipse-1.9.0-test` (tag = c0c401aa, not Latest): Pair / Android / Linux zips + SHA256SUMS. Default `radv-xclipse` release unchanged (assets still 2026-10-12); Latest still venus-proto13-a4d47cf3.
+- **Open:** tester result on the Xclipse 960; merge of PR #18 (it would replace the default for every Xclipse tester) is the owner's call after that. Consider moving the main-only release guard to main.
+
 ## 2026-10-30 — Test build cadef0c0 on DroidDeck 0.6.7 / org main 7bc35297 (CI only, not device-tested)
 - **Why:** retest logs on 948b9cbc: the G77 (Poco X3 GT) and G610 (Xiaomi 13T) on r32p1 drivers now take the bridge and get past gamescope (0935 works) but stop at Steam's first frame: the bridge cannot share one memory type with gamescope (`a resource allowing server types 0x2 gets no client type`, VK_ERROR_INVALID_EXTERNAL_HANDLE; reported to ASEbrahim). S21 FE (G78, bridge) reaches Steam. Lenovo TB373FU (G615): Venus Zink fails to load, even in software. DroidDeck 0.6.7 is out.
 - **Done:** org main 7bc35297 merged into `test/non-adreno-all` (now cadef0c0; backup ref `refs/backup/20261030/test-non-adreno-all-before-r13` = 948b9cbc). gamescope: this branch's patches renumbered 0920-0935 after main's new 0121-0125 (same tree either order), `gamescope-3.16.29-p24-nonadreno` released and pinned. MaliBridge v0.5.4.2. Drivers: PanVK-Mali-JM Android half v3.5, faux123 pairs v1.1.3 (libraries match the authors' hashes); RADV-Xclipse-upstream stays v1.8.0 (v1.9.0-RC1 experimental, 960-only main fix). Every driver's Linux half finds its libraries in the Ubuntu 26.04 runtime (ubuntu-r1-rc3), glibc 2.38 needed vs 2.43 there.
