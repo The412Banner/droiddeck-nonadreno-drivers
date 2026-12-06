@@ -9,7 +9,7 @@ Experimental community testing. Not an official DroidDeck release.
 - **Newest test build: `cadef0c0`** (built on DroidDeck 0.6.7 and org main up to `7bc35297`, 10-30).
   - The Linux runtime is now Ubuntu 26.04 LTS (DroidDeck 0.6.7); every driver's Linux half here was checked against it (all the libraries it needs are in it, glibc 2.38 needed, 2.43 there).
   - Mali bridge updated to ASEbrahim's [MaliBridge](https://github.com/ASEbrahim/MaliBridge) v0.5.4.2 (shared buffers without the handle type where only that passes the self-test, his older-Mali game-mode fix, the r38p1 beta driver erratum, a frame time limit).
-  - Drivers: PanVK-Mali-JM's Android half is FristOneRR v3.5; the faux123 pairs are v1.1.3. RADV-Xclipse-upstream stays v1.8.0 (v1.9.0-RC1 is experimental).
+  - Drivers: PanVK-Mali-JM's Android half is FristOneRR v3.5; the faux123 pairs are v1.1.3. RADV-Xclipse-upstream is pinned to v1.9.0 for manual testing, including the Xclipse 960 depth-tile fix; it remains non-default pending game validation.
   - gamescope p24: main's new patches plus this test's own, renumbered 0920-0935; no change in them.
   - Earlier builds added:
     - `948b9cbc`: built on main 0f839bef, MaliBridge v0.5.4, Auto's bridge on Vulkan 1.1 Malis, gamescope p23 (linear when the driver rejects every offered layout)
