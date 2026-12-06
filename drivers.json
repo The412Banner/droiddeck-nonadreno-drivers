@@ -7,7 +7,7 @@
     "source": "https://github.com/JimVulkan/radv-xclipse",
     "android": {
       "repo": "JimVulkan/radv-xclipse",
-      "asset": "radv-xclipse-27\\\\..*\\\\.zip$",
+      "asset": "radv-xclipse-27\\..*\\.zip$",
       "tag": "v1.9.0"
     },
     "build": {
@@ -27,7 +27,7 @@
     "source": "https://github.com/JimVulkan/radv-xclipse",
     "android": {
       "repo": "JimVulkan/radv-xclipse",
-      "asset": "radv-xclipse-.*\\\\.zip$",
+      "asset": "radv-xclipse-.*\\.zip$",
       "tag": "v1.6.0-RC"
     },
     "build": {
