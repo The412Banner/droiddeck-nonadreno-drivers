@@ -109,7 +109,9 @@ jobs:
           (cd android_half && zip -9 "../${{ inputs.id }}-Android-built.zip" libvulkan_panfrost.so meta.json)
       - name: Package the pair and notes
         run: python3 make_release.py "${{ inputs.id }}" "linux_workdir/${{ inputs.id }}-Linux.zip" out "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" "${{ inputs.id }}-Android-built.zip"
+      # Only main replaces the live release; builds from other branches stay Actions artifacts.
       - name: Update this driver's release
+        if: github.ref == 'refs/heads/main'
         run: |
           tag="$(echo '${{ inputs.id }}' | tr '[:upper:]' '[:lower:]')"
           title="${{ inputs.id }} for DroidDeck (test)"
