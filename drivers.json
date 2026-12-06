@@ -21,7 +21,26 @@
   {
     "id": "RADV-Xclipse-upstream",
     "tag": "radv-xclipse-upstream",
-    "title": "RADV-Xclipse (v1.6.0-RC fallback)",
+    "title": "RADV-Xclipse v1.9.0 (Auto-compatible)",
+    "gpus": "Samsung Xclipse 920 / 530 / 940 / 950 / 960. Chips: Exynos 2200, 1480, 2400 / 2400e, 2500 and 2600 (940/950/960 have limited game testing). Phones: Galaxy S22 series (Exynos), A55, S24 series (Exynos), S24 FE, Z Flip7, S26 FE and S26 series (Exynos models). Not Snapdragon variants.",
+    "author": "JimVulkan",
+    "source": "https://github.com/JimVulkan/radv-xclipse",
+    "android": {
+      "repo": "JimVulkan/radv-xclipse",
+      "asset": "radv-xclipse-27\\..*\\.zip$",
+      "tag": "v1.9.0"
+    },
+    "build": {
+      "driver": "radv",
+      "src_repo": "JimVulkan/radv-xclipse",
+      "src_ref": "cc87fdf71267dd0acc3b470920a6566a1a46f0be"
+    },
+    "note": "Compatibility alias for DroidDeck Auto selection (nad:radv-xclipse-upstream). Uses JimVulkan's v1.9.0 Android release and Linux source commit cc87fdf, including the Xclipse 960 HTILE/depth-tile fix. Kept on the supported v1.9.0 build because DroidDeck Auto currently routes Xclipse 950/960 to this ID. Broader game compatibility testing is still needed."
+  },
+  {
+    "id": "RADV-Xclipse-v1.6-fallback",
+    "tag": "radv-xclipse-v1.6-fallback",
+    "title": "RADV-Xclipse v1.6.0-RC (manual fallback)",
     "gpus": "Samsung Xclipse 920 / 530 / 940. Chips: Exynos 2200, Exynos 1480, Exynos 2400 / 2400e (940 is experimental). Phones: Galaxy S22 / S22+ / S22 Ultra (Exynos models), Galaxy A55, Galaxy S24 / S24+ (Exynos models), Galaxy S24 FE. Not the Snapdragon versions of these phones, and not Exynos 1580 (Xclipse 540).",
     "author": "JimVulkan",
     "source": "https://github.com/JimVulkan/radv-xclipse",
@@ -35,7 +54,7 @@
       "src_repo": "JimVulkan/radv-xclipse",
       "src_ref": "05b3092fcc9040852a8bff20d19dd8bbed31a1c7"
     },
-    "note": "Manual fallback build from JimVulkan's v1.6.0-RC source (05b3092), paired with the author's v1.6.0-RC Android release. Keep available as a fallback while the v1.9.0 default receives broader game compatibility testing."
+    "note": "Manual legacy fallback from JimVulkan's v1.6.0-RC source (05b3092), paired with the author's v1.6.0-RC Android release. This predates Xclipse 960 support and can kernel-panic Xclipse 960; do not use on Xclipse 960. Retained only for older-device compatibility."
   },
   {
     "id": "PanVK-Mali-kbase",
