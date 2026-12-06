@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       src_ref:
-        description: Source branch, tag or commit to build (default = v1.6.0-RC, the build testers use; keep it unless replacing the default driver)
-        default: 05b3092fcc9040852a8bff20d19dd8bbed31a1c7
+        description: Source branch, tag or commit to build (pinned to the default v1.9.0 source)
+        default: cc87fdf71267dd0acc3b470920a6566a1a46f0be
   push:
     branches: [main]
     paths: ['.github/workflows/radv-xclipse.yml']
@@ -17,7 +17,7 @@ jobs:
       id: RADV-Xclipse
       driver: radv
       src_repo: JimVulkan/radv-xclipse
-      src_ref: ${{ inputs.src_ref || '05b3092fcc9040852a8bff20d19dd8bbed31a1c7' }}
+      src_ref: ${{ inputs.src_ref || 'cc87fdf71267dd0acc3b470920a6566a1a46f0be' }}
       kind: git
       profile: ''
       kmds: 'kbase,panfrost'

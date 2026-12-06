@@ -1,0 +1,25 @@
+# Legacy manual fallback only; v1.6.0-RC predates Xclipse 960 support.
+# Do not select this driver on Xclipse 960 (reported kernel panic).
+name: RADV-Xclipse-v1.6-fallback
+on:
+  workflow_dispatch:
+    inputs:
+      src_ref:
+        description: Source branch, tag or commit (v1.6.0-RC fallback by default)
+        default: 05b3092fcc9040852a8bff20d19dd8bbed31a1c7
+  push:
+    branches: [main]
+    paths: ['.github/workflows/radv-xclipse-v1.6-fallback.yml']
+permissions:
+  contents: write
+jobs:
+  driver:
+    uses: ./.github/workflows/_driver.yml
+    with:
+      id: RADV-Xclipse-v1.6-fallback
+      driver: radv
+      src_repo: JimVulkan/radv-xclipse
+      src_ref: ${{ inputs.src_ref || '05b3092fcc9040852a8bff20d19dd8bbed31a1c7' }}
+      kind: git
+      profile: ''
+      kmds: 'kbase,panfrost'
